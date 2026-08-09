@@ -1,0 +1,15 @@
+# Normalize line endings across platforms (relevant since you're on Windows/pixi)
+* text=auto eol=lf
+
+*.py text
+*.ts text
+*.tsx text
+*.json text
+*.md text
+*.yml text
+*.yaml text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

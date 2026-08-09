@@ -1,0 +1,27 @@
+# ============================================================================
+# docker-compose.yml
+# Local development stack for Gametlas.
+# Fase 0: only PostgreSQL. More services join here as later phases need them.
+# ============================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gametlas_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-gametlas_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - gametlas_pg_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  gametlas_pg_data:

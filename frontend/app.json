@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Gametlas",
+    "slug": "gametlas",
+    "scheme": "gametlas",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.gametlas.app"
+    },
+    "android": {
+      "package": "com.gametlas.app"
+    },
+    "plugins": ["expo-router"]
+  }
+}
